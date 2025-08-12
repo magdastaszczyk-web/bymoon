@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By The Moon - Wybrane, nieprzypadkowe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8b6f47;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8b6f47;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f6f3 0%, #ede7e0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs><pattern id="fabric" patternUnits="userSpaceOnUse" width="4" height="4"><rect width="4" height="4" fill="%23f0ebe5"/><circle cx="2" cy="2" r="0.5" fill="%23d4c4b0" opacity="0.3"/></pattern></defs><rect width="400" height="600" fill="url(%23fabric)"/></svg>') repeat;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero-lead {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #8b6f47;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background: #1a1a1a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Social Proof Bar */
+        .proof-bar {
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .proof-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            animation: slideInText 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideInText {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .proof-content span {
+            position: relative;
+        }
+
+        .proof-content span:not(:last-child)::after {
+            content: '•';
+            position: absolute;
+            right: -20px;
+            color: #8b6f47;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 80px;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        /* Bestsellers Section */
+        .bestsellers-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .products-row {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        .product-card {
+            flex: 0 0 280px;
+            background: #fafafa;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            position: relative;
+            height: 320px;
+            background: linear-gradient(135deg, #ede7e0 0%, #d4c4b0 100%);
+        }
+
+        .product-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 18px;
+            font-weight: 500;
+            color: #8b6f47;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #1a1a1a;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8b6f47;
+        }
+
+        /* Why Section */
+        .why-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .why-row {
+            display: flex;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .why-row .why-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: #fafafa;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b6f47, #a68b5b);
+            transition: left 0.6s ease;
+        }
+
+        .why-item:hover::before {
+            left: 0;
+        }
+
+        .why-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .why-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .why-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .categories-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .category-tile {
+            position: relative;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tile:nth-child(1) {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+        }
+
+        .category-tile:nth-child(2) {
+            background: linear-gradient(135deg, #8b6f47 0%, #a68b5b 100%);
+        }
+
+        .category-tile:nth-child(3) {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        .category-tile:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .category-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .category-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .category-content p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .category-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 2px solid white;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .category-link:hover {
+            background: white;
+            color: #1a1a1a;
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .category-tile:hover .category-overlay {
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f6f3 0%, #ede7e0 100%);
+            position: relative;
+        }
+
+        .process-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .process-text {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #4a4a4a;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .process-text::before,
+        .process-text::after {
+            content: '"';
+            font-size: 4rem;
+            color: #8b6f47;
+            font-family: Georgia, serif;
+            line-height: 0;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, #8b6f47 0%, #a68b5b 100%);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="5" cy="5" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>') repeat;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .newsletter-text {
+            flex: 1;
+            color: white;
+        }
+
+        .newsletter-text h3 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .newsletter-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .newsletter-form {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 0;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+            background: white;
+            color: #1a1a1a;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-input:focus {
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        }
+
+        .newsletter-btn {
+            padding: 15px 30px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            background: #333;
+            transform: translateX(2px);
+        }
+
+        .newsletter-checkbox {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .newsletter-checkbox label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .newsletter-checkbox input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 3px;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-checkbox input[type="checkbox"]:checked + .checkmark {
+            background: white;
+            border-color: white;
+        }
+
+        .newsletter-checkbox input[type="checkbox"]:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            color: #8b6f47;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #8b6f47;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #8b6f47;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 0 20px;
+            }
+
+            .hero::before {
+                width: 100%;
+                opacity: 0.1;
+            }
+
+            .proof-content {
+                flex-direction: column;
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .proof-content span:not(:last-child)::after {
+                display: none;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .products-row {
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .product-card {
+                flex: 0 0 250px;
+            }
+
+            .why-row {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .categories-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .category-tile {
+                height: 250px;
+            }
+
+            .category-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .newsletter-content {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .newsletter-text h3 {
+                font-size: 2rem;
+            }
+
+            .newsletter-form {
+                max-width: 100%;
+            }
+
+            .form-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">By The Moon</a>
+            <ul class="nav-links">
+                <li><a href="#kolekcje">Kolekcje</a></li>
+                <li><a href="#o-nas">O nas</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="#koszyk">Koszyk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Wybrane,<br>nieprzypadkowe.</h1>
+                <p class="hero-lead">Własne projekty. Naturalne tkaniny. Krótkie serie szyte lokalnie – tak powstaje garderoba, którą nosisz latami.</p>
+                <div class="cta-buttons">
+                    <a href="#nowosci" class="btn btn-primary">Zobacz nowości</a>
+                    <a href="#kapsula" class="btn btn-secondary">Zbuduj swoją kapsułę</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Bar -->
+    <section class="proof-bar">
+        <div class="container">
+            <div class="proof-content">
+                <span>Własne projekty</span>
+                <span>Szyte lokalnie</span>
+                <span>Naturalne tkaniny</span>
+                <span>Krótkie serie</span>
+                <span>2–3 dni wysyłki</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="bestsellers-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Bestsellery</h2>
+            <div class="products-row">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <span>Sukienka Luna</span>
+                        </div>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Sukienka Luna</h3>
+                        <p>Lniana sukienka midi</p>
+                        <span class="price">399 zł</span>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <span>Bluzka Sol</span>
+                        </div>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bluzka Sol</h3>
+                        <p>Bawełniana bluzka oversize</p>
+                        <span class="price">229 zł</span>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <span>Spodnie Terra</span>
+                        </div>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Spodnie Terra</h3>
+                        <p>Szerokie spodnie z lnu</p>
+                        <span class="price">319 zł</span>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <span>Sweter Stella</span>
+                        </div>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Sweter Stella</h3>
+                        <p>Wełniany sweter z golfem</p>
+                        <span class="price">459 zł</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Dlaczego By The Moon</h2>
+            <div class="why-row">
+                <div class="why-item fade-in">
+                    <h3>Projekt i forma</h3>
+                    <p>Klasyka w nowej odsłonie.</p>
+                </div>
+                <div class="why-item fade-in">
+                    <h3>Materiał</h3>
+                    <p>Wybieramy naturalne tkaniny, które pracują z ciałem.</p>
+                </div>
+                <div class="why-item fade-in">
+                    <h3>Kapsuła</h3>
+                    <p>Każdy element łączy się między sezonami.</p>
+                </div>
+                <div class="why-item fade-in">
+                    <h3>Odpowiedzialność</h3>
+                    <p>Małe nakłady, bez nadprodukcji, ekologiczne pakowanie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="categories-row">
+                <div class="category-tile fade-in">
+                    <div class="category-content">
+                        <h3>SALE</h3>
+                        <p>Do -50%</p>
+                        <a href="#sale" class="category-link">Zobacz przeceny</a>
+                    </div>
+                    <div class="category-overlay"></div>
+                </div>
+                <div class="category-tile fade-in">
+                    <div class="category-content">
+                        <h3>SUKIENKI</h3>
+                        <p>Nowa kolekcja</p>
+                        <a href="#sukienki" class="category-link">Odkryj styl</a>
+                    </div>
+                    <div class="category-overlay"></div>
+                </div>
+                <div class="category-tile fade-in">
+                    <div class="category-content">
+                        <h3>SWETRY</h3>
+                        <p>Ciepłe dodatki</p>
+                        <a href="#swetry" class="category-link">Zobacz kolekcję</a>
+                    </div>
+                    <div class="category-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Jak powstaje ubranie</h2>
+            <div class="process-content">
+                <p class="process-text fade-in">Od pierwszej kreski do ostatniej nitki – to my. Projekty powstają lokalnie, pilnujemy jakości na każdym etapie. Krótkie serie oznaczają mniej magazynu, więcej miejsca na świetne rzeczy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>Bądź na bieżąco</h3>
+                    <p>Otrzymuj jako pierwsza informacje o nowościach, wyprzedażach i ekskluzywnych ofertach</p>
+                </div>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Twój adres e-mail" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">Zapisz się</button>
+                    </div>
+                    <div class="newsletter-checkbox">
+                        <label>
+                            <input type="checkbox" required>
+                            <span class="checkmark"></span>
+                            Zgadzam się na otrzymywanie newslettera
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Kolekcje</h4>
+                    <a href="#">Nowości</a>
+                    <a href="#">Sukienki</a>
+                    <a href="#">Bluzki</a>
+                    <a href="#">Spodnie</a>
+                    <a href="#">Akcesoria</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Informacje</h4>
+                    <a href="#">O marce</a>
+                    <a href="#">Sizing</a>
+                    <a href="#">Dostawa</a>
+                    <a href="#">Zwroty</a>
+                    <a href="#">Regulamin</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <a href="#">hello@bythemoon.eu</a>
+                    <a href="#">+48 123 456 789</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 By The Moon. Wszystkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Add some interactive elements
+        document.querySelectorAll('.why-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #f8f6f3 0%, #ede7e0 100%)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.background = '#fafafa';
+            });
+        });
+
+        // Product cards hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Add click effect or navigation
+                console.log('Product clicked:', this.querySelector('h3').textContent);
+            });
+        });
+
+        // Category tiles click effects
+        document.querySelectorAll('.category-tile').forEach(tile => {
+            tile.addEventListener('click', function() {
+                const categoryName = this.querySelector('h3').textContent;
+                console.log('Category clicked:', categoryName);
+            });
+        });
+
+        // Horizontal scroll for products on mobile
+        const productsRow = document.querySelector('.products-row');
+        if (productsRow) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            productsRow.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - productsRow.offsetLeft;
+                scrollLeft = productsRow.scrollLeft;
+            });
+
+            productsRow.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+
+            productsRow.addEventListener('mouseup', () => {
+                isDown = false;
+            });
+
+            productsRow.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - productsRow.offsetLeft;
+                const walk = (x - startX) * 2;
+                productsRow.scrollLeft = scrollLeft - walk;
+            });
+        }
+
+        // Newsletter form handling
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('.newsletter-input').value;
+                const checkbox = this.querySelector('input[type="checkbox"]').checked;
+                
+                if (email && checkbox) {
+                    // Simulate success
+                    const btn = this.querySelector('.newsletter-btn');
+                    const originalText = btn.textContent;
+                    
+                    btn.textContent = 'Zapisano!';
+                    btn.style.background = '#27ae60';
+                    
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.background = '#1a1a1a';
+                        this.reset();
+                    }, 2000);
+                } else {
+                    alert('Proszę wypełnić wszystkie pola i zaakceptować regulamin.');
+                }
+            });
+        }
+
+        // Newsletter input animation
+        const newsletterInput = document.querySelector('.newsletter-input');
+        if (newsletterInput) {
+            newsletterInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            newsletterInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+</body>
+</html>
